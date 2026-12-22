@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-3peHLevSfqyiS//HO3YHWamGfGyFhev6Wv9TCYcH/1A='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-GoLycZ4z76wBbQMaAZYXYXRjrdDnPS9XAqeJKt3+KDE='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>2026 领导者自我认知测评报告 · PMBA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173551'/%3E%3Cpath d='M5 29L18 8 23 15 14 29H5M18 29L27 15 35 29Z' fill='%23fff'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
@@ -17,7 +17,7 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.36}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button,summary,select{cursor:pointer}
 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;transition:color .18s,background .18s,box-shadow .18s}
-button:hover,a{color:var(--orange)}button:disabled{opacity:.6;cursor:wait}
+button:hover,a{color:var(--orange)}button:disabled{opacity:.64;cursor:not-allowed}button[aria-busy=true]{cursor:progress}
 button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #4f88a3;outline-offset:3px}
 [hidden]{display:none!important}
 .ico{width:1.25em;height:1.25em;flex-shrink:0;vertical-align:middle}
@@ -79,6 +79,16 @@ dialog::backdrop{background:#152c417a;backdrop-filter:blur(3px)}
 .login{max-width:none;width:min(480px,100%);margin:auto;padding:26px 30px 22px;box-shadow:0 10px 30px #132f4a12;border-radius:16px}.login h2{font-size:22px}#lookup{margin-top:16px}#lookup label{margin-top:12px}.field>input{height:44px;font-size:16px}#unlock{height:48px;margin-top:21px}.safe{margin-top:12px}#demo{margin-top:16px;padding-top:14px}}
 @media(max-width:570px){#entry:before{height:354px;background-size:100% 100%,100% 65%;background-position:top,center bottom;background-image:linear-gradient(#faf9f5 35%,#faf9f5c9 49%,#faf9f500 82%),var(--art)}.hero{height:264px;padding-top:10px}.hero h1{font-size:clamp(31px,8.9vw,42px);line-height:1.22;margin:10px 0 12px}.hero .eyebrow{font-size:9px}.seal{margin-left:12px}.areas{font-size:12px;gap:10px;letter-spacing:.055em}.login{padding:22px 23px 18px}.login h2{font-size:21px}.lead{font-size:13px;margin-top:4px}.safe{font-size:12px}#demo{gap:11px;font-size:13px}#sample{font-size:12px}}
 @media(max-width:365px){.login{padding:20px 16px}.areas{gap:7px}#demo{gap:7px}}
+#recover{margin-top:22px}
+#recover label{display:block;font-size:14px;font-weight:550;color:#25384b;margin-bottom:8px}
+#courseLink{display:block;width:100%;border:1px solid #d7dde1;border-radius:8px;background:#fdfdfd;padding:11px 13px;resize:vertical;font-size:15px;line-height:1.55;word-break:break-all}
+#courseLink::placeholder{color:#758596;font-size:14px}
+#courseLink:focus{border-color:#527294;outline:0;box-shadow:0 0 0 3px #52729415}
+.link-hint{color:#566979;font-size:13px;line-height:1.7;margin-top:9px}
+#openCourse{margin-top:20px}
+#linkError{margin-top:13px}
+#lead{line-height:1.7}
+@media(max-width:570px){#courseLink{font-size:16px}#recover{margin-top:16px}#openCourse{margin-top:14px}}
 
 #app{--bg:#f5f6f5;background:var(--bg);min-height:100svh;display:flex;flex-direction:column}
 #app .top{height:68px;position:relative;background:white;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
@@ -500,9 +510,18 @@ nav{justify-content:space-between;gap:14px}
       <div class="areas">自我认知<b></b>权力认知<b></b>情绪认知<b></b>思维认知<b></b>动机认知</div>
     </div>
     <div class="login">
-      <div class="login-head"><h2>查询个人报告</h2></div>
-      <p class="lead" id="lead">请按课程名单填写姓名、学号和手机号</p>
-      <form id="lookup" autocomplete="off">
+      <div class="login-head"><h2 id="loginTitle">查询个人报告</h2></div>
+      <p class="lead" id="lead" role="status">正在检查课程入口…</p>
+      <form id="recover" autocomplete="off" hidden>
+        <div id="linkField">
+          <label for="courseLink">班群完整网址</label>
+          <textarea id="courseLink" autocomplete="off" autocorrect="off" autocapitalize="off" rows="3" maxlength="4096" spellcheck="false" aria-describedby="linkHint" placeholder="在这里粘贴群里的网址或整条通知"></textarea>
+          <p class="link-hint" id="linkHint">保留 # 和后面的内容。也可以直接识别班群二维码。</p>
+        </div>
+        <div id="linkError" class="error" role="alert" hidden></div>
+        <button class="primary" id="openCourse" type="submit">进入查询<i data-i="arrow"></i></button>
+      </form>
+      <form id="lookup" autocomplete="off" hidden>
         <label for="name">姓名</label>
         <div class="field"><i data-i="user"></i><input id="name" translate="no" autocomplete="off" spellcheck="false" placeholder="请输入姓名" required maxlength="64"></div>
         <label for="sid">学号</label>
@@ -764,7 +783,7 @@ const groups=['自我认知','权力认知','情绪认知','思维认知','动�
 const gindices=[0,4,6,8,10,11]
 const gid=i=>i<4?0:i<6?1:i<8?2:i<10?3:4
 const names=['优越性错觉','自恋','谦卑','自我同情','权力基础','授权型领导','情商','情绪调节','成长型思维','潜能普遍性','工作动机']
-let loadedBook=null, opening=0
+let loadedBook=null, opening=0, suspended=false
 let report=null, ref=0, timeout=0, attempt=0, printing=false
 const fmt=(num,k)=>num==null?'—':num.toFixed(2)+(k<=10?'%':'')
 const diff=(a,b,k)=>a==null||b==null?'—':((a.toFixed(2)-b.toFixed(2))>0?'+':'')+(a.toFixed(2)-b.toFixed(2)).toFixed(2)+(k<=10?' 个百分点':' 分')
@@ -788,32 +807,94 @@ document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>modal('阅读
  '<p>比较范围为 26P4、26P5、26P7，按各班有效作答人数合并。少于 5 人的群体不显示统计值。分数保留两位小数，差值按显示值计算。</p>'))
 $('help').onclick=()=>modal('查询帮助',
  '<h3>统一查询</h3><p>三个班使用同一网址和二维码。输入姓名和完整学号。26P5 未登记手机号的同学请将手机号栏留空，其他同学需输入登记的手机号。无需选择班级。</p>'+
+ '<h3>页面提示网址不完整？</h3><p>请从班群原消息复制完整网址，保留 # 及其后面的内容。在入口页粘贴网址或整条通知，点“进入查询”。也可以直接长按识别班群二维码。</p>'+
  '<h3>未能解锁？</h3><p>请核对课程名单上的姓名、完整学号和大陆手机号，学号保留前导零。若仍无法解锁，请联系课程组核对名单。请勿在群里发送个人信息。</p>'+
  '<h3>隐私与设备</h3><p>解密在本机完成。请勿转发到课程以外。刷新后需要重新输入查询信息。使用公共设备请及时退出，15 分钟无操作会自动锁定。微信内无法打开时，可用系统浏览器打开原链接。</p>')
 function showError(t=''){$('msg').hidden=!t;$('msg').textContent=t}
 function eye(open){$('phone').type=open?'text':'password';$('eye').innerHTML=ico(open?'hide':'eye');$('eye').setAttribute('aria-label',open?'隐藏手机号':'显示手机号')}
 $('eye').onclick=()=>eye($('phone').type==='password')
-async function initialize(){
- const current=++opening
- loadedBook=null
- $('unlock').disabled=true
- showError()
- if(!globalThis.crypto?.subtle)return showError('请用新版浏览器打开课程组发布的 HTTPS 网址。')
- try{
-  const value=location.protocol==='file:'&&$('local').textContent?$('local').textContent:location.hash
-  const course=readCourse(value)
-  const book=await readBook($('book').textContent.trim(),course)
-  course.fill(0)
-  if(current!==opening)return
-  loadedBook=book
-  $('unlock').disabled=false
-  $('lead').textContent='请按课程名单填写，学号保留前导零'
- }catch{
-  if(current!==opening)return
-  $('lead').textContent='三个班共用一个查询入口'
-  showError('请打开班群发布的完整网址，或扫描群内二维码。')
- }
+const defaultLead='请按课程名单填写，学号保留前导零'
+function setBusy(button,busy,title){
+ button.disabled=busy
+ button.setAttribute('aria-busy',String(busy))
+ button.innerHTML=title+(busy?'':ico('arrow'))
 }
+function courseFragment(value){
+ let t=String(value||'')
+ try{t=decodeURIComponent(t)}catch{}
+ t=t.normalize('NFKC').replace(/[\u200b-\u200f\u2060\ufeff]/g,'').trim()
+ const key=/(?:^|#)C26([a-f0-9]{64})(?![a-f0-9])/i
+ const found=t.match(key)||t.replace(/\s/g,'').match(key)
+ return found?'C26'+found[1].toLowerCase():''
+}
+function showLinkError(text=''){
+ $('linkError').hidden=!text
+ $('linkError').textContent=text
+}
+function recovery(title,lead,message='',retryOnly=false){
+ $('lookup').hidden=true
+ $('loginTitle').textContent=title
+ $('lead').textContent=lead
+ $('linkField').hidden=retryOnly
+ $('recover').hidden=false
+ showLinkError(message)
+ setBusy($('openCourse'),false,retryOnly?'重新检测':'进入查询')
+}
+function resetLookup(){
+ $('lookup').reset()
+ eye(false);showError()
+ setBusy($('unlock'),false,'查看我的报告')
+}
+async function initialize(pasted=false){
+ const current=++opening
+ ++attempt
+ loadedBook=null
+ resetLookup()
+ $('lookup').hidden=true
+ showLinkError()
+ const local=location.protocol==='file:'&&$('local').textContent.trim()
+ const source=pasted?$('courseLink').value:(local||location.hash)
+ const fragment=courseFragment(source)
+ const help='请从班群复制完整网址，粘贴到下方。核对成功后再填写个人信息。'
+ if(!globalThis.crypto?.subtle){
+  recovery('请换用系统浏览器','当前环境不支持本机解密。请用新版浏览器打开班群里的 HTTPS 网址，或在电脑上打开班内离线查询页。','',true)
+  return
+ }
+ if(!fragment){
+  recovery(source||pasted?'网址不完整':'需要班群网址',help,pasted?'没有识别到完整网址，请重新复制包含 # 及后续内容的原消息。':'')
+  if(pasted)$('courseLink').focus()
+  return
+ }
+ if(pasted)setBusy($('openCourse'),true,'正在核对网址…')
+ else $('recover').hidden=true
+ $('lead').textContent='正在检查课程入口…'
+ let course
+ try{
+  course=readCourse(fragment)
+  const book=await readBook($('book').textContent.trim(),course)
+  if(current!==opening||suspended)return
+  loadedBook=book
+  if(!local&&location.hash!=='#'+fragment){
+   try{history.replaceState(null,'',location.pathname+location.search+'#'+fragment)}catch{}
+  }
+  $('courseLink').value=''
+  $('recover').hidden=true
+  setBusy($('openCourse'),false,'进入查询')
+  $('loginTitle').textContent='查询个人报告'
+  $('lead').textContent=defaultLead
+  $('lookup').hidden=false
+  if(pasted)$('name').focus()
+ }catch(e){
+  if(current!==opening||suspended)return
+  if(e.name==='NotSupportedError'){
+   recovery('请换用系统浏览器','当前浏览器不支持报告解密，请用新版浏览器打开班群网址。','',true)
+  }else{
+   recovery('未能打开课程报告','请确认使用的是本次课程的完整网址。如果网址正确，请刷新网页或改用班内离线查询页。',pasted?'网址与本页的报告不匹配，请核对班群原消息。':'')
+  }
+ }finally{if(course)course.fill(0)}
+}
+$('recover').onsubmit=e=>{e.preventDefault();if(!$('openCourse').disabled)initialize(!$('linkField').hidden)}
+$('courseLink').oninput=()=>showLinkError()
 initialize()
 $('lookup').onsubmit=async e=>{
  e.preventDefault()
@@ -822,11 +903,11 @@ $('lookup').onsubmit=async e=>{
  if(!normName(name)||!normId(id))return showError('请输入完整姓名和学号。')
  if(normalize(tel)&&!/^1\d{10}$/.test(normTel(tel)))return showError('手机号应为 11 位。26P5 未登记手机号的同学请留空。')
  const serial=++attempt
- showError();$('unlock').disabled=true;$('unlock').textContent='正在本机解锁…'
+ showError();setBusy($('unlock'),true,'正在本机解锁…')
  let data
  try{data=await decryptReport(loadedBook,name,id,tel)}
  catch{if(serial===attempt)showError('未能解锁，请核对姓名、学号和手机号。仅 26P5 未登记手机号的同学可留空手机号。')}
- finally{if(serial===attempt)$('unlock').disabled=!loadedBook;$('unlock').innerHTML='查看我的报告'+ico('arrow')}
+ finally{if(serial===attempt)setBusy($('unlock'),false,'查看我的报告')}
  if(!data||serial!==attempt)return
  $('lookup').reset();eye(false)
  report=data;ref=0
@@ -835,14 +916,12 @@ $('lookup').onsubmit=async e=>{
 }
 function lock(){
  ++attempt;clearTimeout(timeout)
- $('dialog').close();$('dialogText').replaceChildren()
- $('lookup').reset();eye(false);showError()
+ $('dialog').close?.();$('dialogText').replaceChildren()
+ resetLookup()
  $('app').hidden=true;$('entry').hidden=false
  $('person').replaceChildren();$('nav').replaceChildren();$('report').replaceChildren()
  endReport();report=null;deadline=0;window.scrollTo(0,0)
- $('unlock').disabled=!loadedBook
- $('lead').textContent='请按课程名单填写，学号保留前导零'
- if(!loadedBook)initialize()
+ if(loadedBook)$('lead').textContent=defaultLead
 }
 $('exit').onclick=$('lock').onclick=lock
 $('print').onclick=()=>window.print()
@@ -855,8 +934,12 @@ function activity(){
 }
 document.addEventListener('visibilitychange',()=>{if(report&&!document.hidden&&Date.now()>=deadline)lock()})
 for(const evt of ['pointerdown','keydown','scroll','touchstart'])window.addEventListener(evt,activity,{passive:true})
-window.addEventListener('pagehide',lock)
-window.addEventListener('hashchange',()=>{lock();initialize()})
+window.addEventListener('pagehide',()=>{
+ suspended=true;++opening;loadedBook=null
+ lock();$('courseLink').value='';$('lookup').hidden=true
+})
+window.addEventListener('pageshow',e=>{if(suspended||e.persisted){suspended=false;initialize()}})
+window.addEventListener('hashchange',()=>{lock();if(!suspended)initialize()})
 
 Object.assign(icons,{
  mark:'<path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/>',
